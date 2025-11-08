@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=3 uid="uid://bn3k8q6qfu6qm"]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_6a5w8"]
+[ext_resource type="Texture2D" uid="uid://bt0u12u2nmxkb" path="res://assets/Player.png" id="2_0essc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2qhn"]
+size = Vector2(7, 26)
+
+[sub_resource type="Animation" id="Animation_f6dd1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_2xyu5"]
+resource_name = "run"
+length = 0.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_35wss"]
+_data = {
+"RESET": SubResource("Animation_f6dd1"),
+"run": SubResource("Animation_2xyu5")
+}
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_6a5w8")
+jump_speed = -325
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -13)
+shape = SubResource("RectangleShape2D_n2qhn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -16)
+texture = ExtResource("2_0essc")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_35wss")
+}
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.5, 2.5)
+limit_top = -213
+limit_bottom = 46

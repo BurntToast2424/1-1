@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3n3hdqwrv364"]
+
+[ext_resource type="Script" path="res://items/item.gd" id="1_5vkvw"]
+[ext_resource type="Texture2D" uid="uid://duxybp2uo35f0" path="res://assets/Coin_sprite.png" id="2_umusg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gll25"]
+size = Vector2(14, 14)
+
+[node name="Item" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_5vkvw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_umusg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gll25")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
